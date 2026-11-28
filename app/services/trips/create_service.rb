@@ -41,6 +41,7 @@ module Trips
           place_name: spot["name"],
           category: spot["category"],
           estimated_cost: spot["estimated_cost"],
+          access: spot["access"],
           content: spot["description"]
         )
       end

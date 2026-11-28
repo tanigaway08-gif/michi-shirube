@@ -14,7 +14,7 @@
     <div class="relative -mx-5 overflow-hidden">
       <!-- 背景画像（width/height と fetchpriority で読み込み時のガタつきを防止） -->
       <%= image_tag "shirube_step4.png",
-            alt: "移動手段を尋ねるぇ駅長",
+            alt: "移動手段を尋ねるしるべぇ駅長",
             width: 1477,
             height: 1065,
             fetchpriority: "high",
@@ -55,7 +55,7 @@
                   width: 1536,
                   height: 1024,
                   class: "w-full h-auto object-contain select-none pointer-events-none drop-shadow-sm" %>
-            <p class="absolute inset-0 flex items-center justify-center pb-2 px-4 text-[15px] font-extrabold text-[#3D2B1F] leading-relaxed tracking-wide text-center">
+            <p class="absolute inset-0 flex items-center justify-center pb-2 px-3 sm:px-4 text-[13px] sm:text-[15px] font-extrabold text-[#3D2B1F] leading-relaxed tracking-wide text-center">
               どうやって行く？
             </p>
           </div>
@@ -93,7 +93,7 @@
           },
           {
             value: "walk",
-            title: "徒歩・自転車",
+            title: "徒歩",
             badge: "ご近所散策",
             subtitle: "近場のカフェや公園をのんびり"
           }
@@ -116,24 +116,24 @@
           <span class="pointer-events-none absolute -right-[16px] top-1/2 -translate-y-1/2 w-[14px] h-8 bg-[#FAF6F0] z-20"></span>
 
           <%# チケット左半券（メイン情報） %>
-          <div class="flex-1 py-3.5 pl-7 pr-3">
-            <div class="flex items-center gap-2.5 mb-1">
-              <span class="text-lg font-extrabold text-[#3D2B1F] group-hover:text-[#C86D1F] transition-colors">
+          <div class="flex-1 min-w-0 py-3.5 pl-5 sm:pl-7 pr-2.5 sm:pr-3">
+            <div class="flex flex-wrap items-center gap-x-1.5 sm:gap-x-2.5 gap-y-1 mb-1">
+              <span class="whitespace-nowrap text-[15px] sm:text-lg font-extrabold text-[#3D2B1F] group-hover:text-[#C86D1F] transition-colors">
                 <%= item[:title] %>
               </span>
-              <span class="text-[11px] font-bold text-[#6E543B] bg-[#FDEBD0] px-2.5 py-0.5 rounded-md">
+              <span class="whitespace-nowrap shrink-0 text-[10px] sm:text-[11px] font-bold text-[#6E543B] bg-[#FDEBD0] px-2 sm:px-2.5 py-0.5 rounded-md">
                 <%= item[:badge] %>
               </span>
             </div>
-            <p class="text-xs font-medium text-[#5C4738]">
+            <p class="text-[11.5px] sm:text-xs font-medium text-[#5C4738] leading-snug">
               <%= item[:subtitle] %>
             </p>
           </div>
 
           <%# ミシン目（破線）＋ チケット右半券（肉球スタンプ枠） %>
-          <div class="w-24 border-l-2 border-dashed <%= is_selected ? 'border-[#E07A1B]' : 'border-[#E6D5B8] group-hover:border-[#E59849]' %> flex items-center justify-center pr-3">
-            <div class="w-11 h-11 rounded-full border border-dashed border-[#D6B892] bg-[#FDEBD0]/70 group-hover:bg-[#FDE6C4] group-hover:rotate-12 group-active:scale-90 group-active:rotate-12 flex items-center justify-center transition-all duration-150">
-              <span class="text-lg select-none">🐾</span>
+          <div class="w-[74px] sm:w-24 shrink-0 border-l-2 border-dashed <%= is_selected ? 'border-[#E07A1B]' : 'border-[#E6D5B8] group-hover:border-[#E59849]' %> flex items-center justify-center pr-2.5 sm:pr-3">
+            <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-full border border-dashed border-[#D6B892] bg-[#FDEBD0]/70 group-hover:bg-[#FDE6C4] group-hover:rotate-12 group-active:scale-90 group-active:rotate-12 flex items-center justify-center transition-all duration-150">
+              <span class="text-base sm:text-lg select-none">🐾</span>
             </div>
           </div>
 
