@@ -35,10 +35,10 @@
           <div class="rounded-[22px] border-[1.5px] border-[#F0D6C0] bg-[#FFFDFB] p-5 shadow-[0_4px_14px_rgba(159,72,19,0.08)] transition hover:shadow-[0_6px_18px_rgba(159,72,19,0.12)]">
             <div class="mb-2.5 flex items-center justify-between gap-2">
               <span class="inline-flex items-center gap-1.5 rounded-full border border-[#E89B65] bg-[#FFF9F3] px-3 py-1 text-xs font-extrabold text-[#C86528]">
+                プラン
                 <span class="inline-flex h-4 w-4 items-center justify-center rounded-full bg-[#E88B44] text-[10px] text-white">
                   <%= ("A".ord + index).chr %>
                 </span>
-                プラン <%= index + 1 %>
               </span>
               <span class="rounded-full border border-[#F0C9AC] bg-[#FFF9F3] px-2.5 py-0.5 text-xs font-bold text-[#9F4813]">
                 📍 <%= plan["area"] %>
@@ -58,7 +58,7 @@
                 💰 <%= plan["estimated_budget"] %>
               </span>
               <span class="rounded-lg border border-[#F0D6C0] bg-[#FFF9F3] px-2.5 py-1">
-                🚃 <%= plan["travel_time"] %>
+                <%= travel_time_icon(plan["travel_time"], transport: session.dig(:trip_params, "transport")) %> <%= plan["travel_time"] %>
               </span>
             </div>
 

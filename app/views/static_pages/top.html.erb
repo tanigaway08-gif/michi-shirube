@@ -182,12 +182,14 @@
       </section>
 
       <!-- ナビゲーター紹介セクション（現在のスタイルを維持） -->
-      <section class="bg-[#FFFDFB] rounded-[20px] p-5 flex items-center gap-3.5 shadow-[0_4px_12px_rgba(159,72,19,0.05)]">
+      <section class="bg-[#FFFDFB] rounded-[20px] p-4 sm:p-5 flex items-center gap-3 sm:gap-3.5 shadow-[0_4px_12px_rgba(159,72,19,0.05)]">
         <div class="shrink-0">
-          <%= image_tag "shirube.png", alt: "しるべぇ駅長", class: "w-[85px] h-auto object-contain" %>
+          <%= image_tag "shirube.png", alt: "しるべぇ駅長", class: "w-[76px] sm:w-[85px] h-auto object-contain" %>
         </div>
-        <div>
-          <h2 class="text-[#9F4813] text-[15.5px] font-extrabold mb-1.5">ナビゲーター：しるべぇ駅長</h2>
+        <div class="min-w-0">
+          <h2 class="text-[#9F4813] text-[14px] sm:text-[15.5px] font-extrabold mb-1.5 leading-snug">
+            ナビゲーター：<span class="whitespace-nowrap">しるべぇ駅長</span>
+          </h2>
           <p class="text-xs leading-relaxed mb-2">
             地図が大好きな、赤いトイプードルの駅長さん。旅の相談役として、道しるべになってくれます。
           </p>

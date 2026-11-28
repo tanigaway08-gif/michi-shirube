@@ -15,10 +15,10 @@
       <div class="rounded-[22px] border-[1.5px] border-[#F0D6C0] bg-[#FFFDFB] p-5 shadow-[0_4px_14px_rgba(159,72,19,0.08)] space-y-3">
         <div class="flex items-center justify-between gap-2">
           <span class="inline-flex items-center gap-1.5 rounded-full border border-[#E89B65] bg-[#FFF9F3] px-3 py-1 text-xs font-extrabold text-[#C86528]">
+            プラン
             <span class="inline-flex h-4 w-4 items-center justify-center rounded-full bg-[#E88B44] text-[10px] text-white">
               <%= ("A".ord + @plan_index).chr %>
             </span>
-            プラン <%= @plan_index + 1 %>
           </span>
           <span class="rounded-full border border-[#F0C9AC] bg-[#FFF9F3] px-2.5 py-0.5 text-xs font-bold text-[#9F4813]">
             📍 <%= @plan["area"] %>
@@ -38,12 +38,12 @@
             💰 <%= @plan["estimated_budget"] %>
           </span>
           <span class="rounded-lg border border-[#F0D6C0] bg-[#FFF9F3] px-2.5 py-1">
-            🚃 <%= @plan["travel_time"] %>
+            <%= travel_time_icon(@plan["travel_time"], transport: session.dig(:trip_params, "transport")) %> <%= @plan["travel_time"] %>
           </span>
         </div>
       </div>
 
-      <!-- タイムスケジュール（変更なし） -->
+      <!-- タイムスケジュール -->
       <div class="rounded-[22px] border-[1.5px] border-[#F0D6C0] bg-[#FFFDFB] p-5 shadow-[0_4px_14px_rgba(159,72,19,0.08)]">
         <h2 class="mb-4 text-[16px] font-extrabold text-[#C86528] tracking-wide">
           タイムスケジュール
@@ -51,14 +51,15 @@
 
         <ol class="relative border-l-2 border-dashed border-[#E89B65] ml-2 space-y-6">
           <% @plan["spots"].each do |spot| %>
+            <% is_transit = %w[出発 駅 移動 帰路].include?(spot["category"]) %>
             <li class="ml-5">
-              <span class="absolute -left-[9px] flex h-4 w-4 items-center justify-center rounded-full bg-[#E88B44] ring-4 ring-[#FFFDFB]"></span>
+              <div class="relative mb-1 flex flex-wrap items-center gap-2">
+                <span class="absolute -left-[29px] top-0.5 flex h-4 w-4 items-center justify-center rounded-full ring-4 ring-[#FFFDFB] <%= is_transit ? 'bg-[#A67C52]' : 'bg-[#E88B44]' %>"></span>
 
-              <div class="mb-1 flex flex-wrap items-center gap-2">
-                <time class="text-sm font-extrabold text-[#B86B35]">
+                <time class="text-sm font-extrabold <%= is_transit ? 'text-[#7A5C43]' : 'text-[#B86B35]' %>">
                   <%= spot["time"] %>
                 </time>
-                <span class="rounded-md border border-[#F0D6C0] bg-[#FFF9F3] px-2 py-0.5 text-xs font-bold text-[#7A5236]">
+                <span class="rounded-md border px-2 py-0.5 text-xs font-bold <%= is_transit ? 'border-[#D9C2AD] bg-[#F5ECE2] text-[#6B4E37]' : 'border-[#F0D6C0] bg-[#FFF9F3] text-[#7A5236]' %>">
                   <%= spot["category"] %>
                 </span>
                 <% if spot["estimated_cost"].present? %>
@@ -68,7 +69,7 @@
                 <% end %>
               </div>
 
-              <h3 class="text-[15px] font-extrabold text-[#3D2B1F]">
+              <h3 class="<%= is_transit ? 'text-[13.5px] font-bold text-[#6B4E37]' : 'inline-block text-[16.5px] font-extrabold text-[#3D2B1F] bg-gradient-to-t from-[#FDE3C2] from-35% to-transparent to-35% px-0.5' %>">
                 <%= spot["name"] %>
               </h3>
 
