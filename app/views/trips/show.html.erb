@@ -2,7 +2,7 @@
 <div class="min-h-screen w-full flex flex-col items-center bg-[#FAF6F0]">
 
   <!-- スマホ幅コンテナ（旅の手帳風ドットパターン背景） -->
-  <div class="relative w-full max-w-[430px] min-h-screen mx-auto px-5 pb-12 flex flex-col bg-[#FAF6F0] [background-image:radial-gradient(#E5D3B8_1.2px,transparent_1.2px)] [background-size:18px_18px] font-sans text-[#4A3A2A] overflow-x-hidden shadow-sm">
+  <div class="relative w-full max-w-[430px] min-h-screen mx-auto px-4 sm:px-5 pb-12 flex flex-col bg-[#FAF6F0] [background-image:radial-gradient(#E5D3B8_1.2px,transparent_1.2px)] [background-size:18px_18px] font-sans text-[#4A3A2A] overflow-x-hidden shadow-sm">
 
     <!-- 共通ヘッダー（共有URLから直接開く場合も考慮しトップへ戻る） -->
     <%= render "shared/header", back_path: root_path %>
@@ -19,7 +19,7 @@
       </div>
 
       <!-- タイトル（明朝体で特別感） -->
-      <h1 class="text-[22px] font-bold text-[#3D2B1F] leading-snug tracking-wide border-b-2 border-dashed border-[#E6C7AE] pb-2.5 mx-2"
+      <h1 class="text-[20px] sm:text-[22px] font-bold text-[#3D2B1F] leading-snug tracking-wide border-b-2 border-dashed border-[#E6C7AE] pb-2.5 mx-2"
           style="font-family: 'Kaisei Decol', serif;">
         <%= @trip.title %>
       </h1>
@@ -62,29 +62,29 @@
             ">
             <div class="grid grid-cols-[1fr_auto_94.5px]">
               <!-- 左側：メイン情報 -->
-              <div class="p-3.5 space-y-2.5">
+              <div class="p-3 sm:p-3.5 space-y-2.5 min-w-0">
                 <div class="flex items-center justify-between text-[10px] font-extrabold text-[#B8642E] tracking-wider border-b border-dashed border-[#E5B089] pb-1.5">
                   <span>MICHI-SHIRUBE TICKET</span>
                 </div>
 
-                <div class="flex items-start gap-2.5">
+                <div class="flex items-start gap-2 sm:gap-2.5">
                   <div class="shrink-0 flex flex-col items-center">
-                    <%= image_tag "shirube.png", alt: "しるべぇ駅長", class: "w-[64px] h-auto object-contain" %>
+                    <%= image_tag "shirube.png", alt: "しるべぇ駅長", class: "w-[56px] sm:w-[64px] h-auto object-contain" %>
                   </div>
                   <div class="space-y-2 min-w-0">
                     <% if @trip.description.present? %>
-                      <p class="text-[11.5px] leading-relaxed text-[#5C4738]">
+                      <p class="text-[11px] sm:text-[11.5px] leading-relaxed text-[#5C4738]">
                         <%= @trip.description %>
                       </p>
                     <% end %>
                     <div class="flex flex-wrap gap-1 text-[10px] font-bold text-[#7A5236]">
                       <% if @trip.estimated_cost.present? %>
-                        <span class="rounded-md border border-[#E5B089] bg-[#FFFDFB] px-1.5 py-0.5">
+                        <span class="whitespace-nowrap rounded-md border border-[#E5B089] bg-[#FFFDFB] px-1.5 py-0.5">
                           💰 約<%= number_with_delimiter(@trip.estimated_cost) %>円〜
                         </span>
                       <% end %>
                       <% if @trip.travel_time.present? %>
-                        <span class="rounded-md border border-[#E5B089] bg-[#FFFDFB] px-1.5 py-0.5">
+                        <span class="whitespace-nowrap rounded-md border border-[#E5B089] bg-[#FFFDFB] px-1.5 py-0.5">
                           <%= travel_time_icon(@trip.travel_time, transport: @trip.transport) %> <%= @trip.travel_time %>
                         </span>
                       <% end %>
@@ -99,13 +99,13 @@
               </div>
 
               <!-- 右側：半券（出発地 → 目的地） -->
-              <div class="p-2.5 bg-[#F9DEC2] flex flex-col items-center justify-center text-center space-y-1">
+              <div class="px-1.5 py-2.5 bg-[#F9DEC2] flex flex-col items-center justify-center text-center space-y-1">
                 <span class="text-[9px] font-extrabold tracking-widest text-[#B8642E]">ROUTE</span>
-                <p class="text-[11px] font-extrabold text-[#3D2B1F] leading-tight break-words w-full">
+                <p class="text-[10.5px] sm:text-[11px] font-extrabold text-[#3D2B1F] leading-tight break-words w-full">
                   <%= @trip.departure %>
                 </p>
                 <span class="text-xs font-bold text-[#E58A53]">↓</span>
-                <p class="text-[11px] font-extrabold text-[#9F4813] leading-snug break-words w-full">
+                <p class="text-[10px] sm:text-[11px] font-extrabold text-[#9F4813] leading-snug break-words w-full">
                   <%= safe_join((@trip.area.presence || @trip.title).to_s.split(/[[:space:]]+/), tag.br) %>
                 </p>
               </div>
@@ -115,19 +115,19 @@
       </div>
 
       <!-- 3. タイムスケジュール -->
-      <section class="relative rounded-2xl border-[1.5px] border-[#E6C7AE] bg-[#FFFDFB] pl-7 pr-4 py-5 shadow-[0_4px_14px_rgba(159,72,19,0.08)] overflow-hidden">
+      <section class="relative rounded-2xl border-[1.5px] border-[#E6C7AE] bg-[#FFFDFB] pl-5 sm:pl-7 pr-3.5 sm:pr-4 py-5 shadow-[0_4px_14px_rgba(159,72,19,0.08)] overflow-hidden">
         <h2 class="mb-4 pb-2 border-b border-dashed border-[#E6C7AE] text-center text-[16px] font-extrabold text-[#3D2B1F] tracking-wide"
             style="font-family: 'Kaisei Decol', serif;">
           当日のタイムスケジュール 🐾
         </h2>
 
-        <ol class="relative border-l-2 border-dashed border-[#E89B65] ml-3 space-y-6">
+        <ol class="relative border-l-2 border-dashed border-[#E89B65] ml-2.5 sm:ml-3 space-y-6">
           <% @trip.schedules.each_with_index do |schedule, index| %>
             <% is_transit = %w[出発 駅 移動 帰路].include?(schedule.category) %>
-            <li class="ml-5">
+            <li class="ml-4 sm:ml-5">
               <div class="relative mb-1 flex flex-wrap items-center gap-1.5">
                 <!-- 番号付きピン（移動系はブラウン、観光スポットはオレンジ） -->
-                <span class="absolute -left-[33px] -top-0.5 flex h-6 w-6 items-center justify-center rounded-full text-[11px] font-extrabold text-white ring-4 ring-[#FFFDFB] shadow-xs <%= is_transit ? 'bg-[#A67C52]' : 'bg-[#E88B44]' %>">
+                <span class="absolute -left-[29px] sm:-left-[33px] -top-0.5 flex h-6 w-6 items-center justify-center rounded-full text-[11px] font-extrabold text-white ring-4 ring-[#FFFDFB] shadow-xs <%= is_transit ? 'bg-[#A67C52]' : 'bg-[#E88B44]' %>">
                   <%= index + 1 %>
                 </span>
 
@@ -146,12 +146,20 @@
                 <% end %>
               </div>
 
-              <h3 class="<%= is_transit ? 'text-[13.5px] font-bold text-[#6B4E37]' : 'inline-block text-[16.5px] font-extrabold text-[#3D2B1F] bg-gradient-to-t from-[#FDE3C2] from-35% to-transparent to-35% px-0.5' %>">
-                <%= schedule.place_name %>
-              </h3>
+              <% if is_transit %>
+                <h3 class="text-[13.5px] font-bold text-[#6B4E37] leading-snug">
+                  <%= schedule.place_name %>
+                </h3>
+              <% else %>
+                <h3 class="text-[15.5px] sm:text-[16.5px] font-extrabold text-[#3D2B1F] leading-snug">
+                  <span class="inline box-decoration-clone bg-gradient-to-t from-[#FDE3C2] from-35% to-transparent to-35% px-0.5">
+                    <%= schedule.place_name %>
+                  </span>
+                </h3>
+              <% end %>
 
               <% if schedule.content.present? %>
-                <p class="mt-1 text-[12.5px] leading-relaxed text-[#5C4738]">
+                <p class="mt-1 text-[12px] sm:text-[12.5px] leading-relaxed text-[#5C4738]">
                   <%= schedule.content %>
                 </p>
               <% end %>
@@ -181,20 +189,20 @@
       <!-- しおり編集機能（本リリースで実装予定） -->
       <div class="rounded-2xl border border-dashed border-[#E5B089] bg-[#FFF9F3] px-4 py-3.5 flex items-center justify-between gap-3">
         <div class="space-y-0.5">
-          <div class="flex items-center gap-2">
+          <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
             <span class="text-[13px] font-extrabold text-[#5C4738]">✏️ しおりの編集</span>
-            <span class="rounded-full bg-[#FCEFE3] border border-[#F0C9AC] px-2 py-0.5 text-[10px] font-extrabold text-[#9F4813]">
+            <span class="whitespace-nowrap rounded-full bg-[#FCEFE3] border border-[#F0C9AC] px-2 py-0.5 text-[10px] font-extrabold text-[#9F4813]">
               🔒 ログイン限定（準備中）
             </span>
           </div>
-          <p class="text-[11px] text-[#8C705B]">
+          <p class="text-[11px] text-[#8C705B] leading-relaxed">
             ログイン後、スケジュールやメモを自由に編集できるようになります。
           </p>
         </div>
       </div>
 
       <!-- 4. 持ち物チェックシート（本リリースで実装予定） -->
-      <section class="rounded-2xl border-[1.5px] border-[#E6C7AE] bg-[#FFFDFB] px-5 py-5 shadow-[0_4px_14px_rgba(159,72,19,0.08)]">
+      <section class="rounded-2xl border-[1.5px] border-[#E6C7AE] bg-[#FFFDFB] px-4 sm:px-5 py-5 shadow-[0_4px_14px_rgba(159,72,19,0.08)]">
         <h2 class="mb-4 pb-2 border-b border-dashed border-[#E6C7AE] text-center text-[16px] font-extrabold text-[#3D2B1F] tracking-wide"
             style="font-family: 'Kaisei Decol', serif;">
           持ち物チェックシート 🐾
@@ -215,13 +223,13 @@
 
       <!-- 5. 旅のしおりを共有する（URLワンクリックコピー） -->
       <section data-controller="clipboard"
-               class="rounded-2xl border-[1.5px] border-[#E6C7AE] bg-[#FFFDFB] p-5 shadow-[0_4px_14px_rgba(159,72,19,0.08)] space-y-3">
-        <div class="flex items-center justify-between">
+               class="rounded-2xl border-[1.5px] border-[#E6C7AE] bg-[#FFFDFB] p-4 sm:p-5 shadow-[0_4px_14px_rgba(159,72,19,0.08)] space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
           <h2 class="text-[15px] font-extrabold text-[#3D2B1F] tracking-wide"
               style="font-family: 'Kaisei Decol', serif;">
             このしおりを共有する 🐾
           </h2>
-          <span class="rounded-full bg-[#FCEFE3] border border-[#F0C9AC] px-2.5 py-0.5 text-[10.5px] font-extrabold text-[#9F4813]">
+          <span class="whitespace-nowrap rounded-full bg-[#FCEFE3] border border-[#F0C9AC] px-2.5 py-0.5 text-[10.5px] font-extrabold text-[#9F4813]">
             URLを送るだけ！
           </span>
         </div>
