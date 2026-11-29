@@ -1,6 +1,5 @@
-<%# app/views/shared/_header.html.erb %>
 <header class="relative -mx-5 px-4 h-14 bg-[#E58A53] flex items-center justify-between text-white shadow-xs z-30">
-  <!-- 左端：前画面へ戻るリンク（back_path が渡されなければ root_path に戻る） -->
+  <!-- 戻るボタン -->
   <%= link_to (local_assigns[:back_path] || root_path), class: "flex items-center gap-0.5 text-white hover:opacity-80 active:-translate-x-0.5 transition-all py-1.5 pr-2 z-10" do %>
     <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
       <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/>
@@ -8,7 +7,7 @@
     <span class="text-[14px] font-bold tracking-wider">戻る</span>
   <% end %>
 
-  <!-- 中央：ロゴアイコン ＋ 未知しるべタイトル（クリックでトップへ遷移） -->
+  <!-- タイトルロゴ -->
   <div class="absolute inset-0 flex items-center justify-center pointer-events-none">
     <%= link_to root_path, class: "pointer-events-auto flex items-center gap-1.5 py-1 px-2 hover:opacity-85 active:scale-95 active:opacity-75 select-none transition-all duration-100" do %>
       <svg class="w-5 h-5 text-white shrink-0" viewBox="0 0 24 24" fill="currentColor">
@@ -20,6 +19,6 @@
     <% end %>
   </div>
 
-  <!-- 右端：バランス用スペーサー -->
+  <!-- 右側の余白 -->
   <div class="w-12"></div>
 </header>

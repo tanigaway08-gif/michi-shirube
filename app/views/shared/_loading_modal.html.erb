@@ -1,4 +1,4 @@
-<!-- ローディング用ポップアップ -->
+<!-- 読み込み中の画面 -->
 <style>
   @keyframes runAcross {
     0%   { transform: translateX(-120px); }
@@ -27,12 +27,10 @@
      class="hidden fixed inset-0 z-50 flex items-center justify-center bg-[#3D2B1F]/50 backdrop-blur-[2px] px-6">
   <div class="w-full max-w-[300px] rounded-[24px] border-2 border-[#F0D6C0] bg-[#FFFDFB] p-6 text-center shadow-xl space-y-4">
 
-    <!-- 追いかけっこアニメーションエリア -->
+    <!-- 走るキャラクター -->
     <div class="relative w-full h-24 overflow-hidden rounded-2xl bg-[#FFF7EC] border border-[#F0D6C0] flex items-end pb-2">
-      <!-- 走るコース（地面のライン） -->
       <div class="absolute inset-x-3 bottom-2 border-b-2 border-dashed border-[#E5B089]/70"></div>
 
-      <!-- 左から右へ走るコンテナ（左：ひよこ / 右：しるべぇ駅長） -->
       <div class="flex items-end gap-3 animate-run-across">
         <%= image_tag "hiyoko_run.png",
               alt: "追いかけるひよこ",
@@ -53,7 +51,7 @@
       </p>
     </div>
 
-    <!-- オレンジのスピナー -->
+    <!-- 読み込み中のマーク -->
     <div class="flex justify-center pt-1">
       <div class="h-7 w-7 animate-spin rounded-full border-4 border-[#FDEBD0] border-t-[#E07A2E]"></div>
     </div>

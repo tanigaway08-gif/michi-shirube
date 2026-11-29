@@ -14,7 +14,7 @@ module GoogleMaps
       response = connection.post(ENDPOINT) do |req|
         req.headers["Content-Type"] = "application/json"
         req.headers["X-Goog-Api-Key"] = @api_key
-        # FieldMaskで必要な項目（駅名・住所）だけに絞ることで通信量とAPI課金を最小化
+        # 駅名と住所だけを取得する
         req.headers["X-Goog-FieldMask"] = "places.displayName,places.shortFormattedAddress"
         req.body = request_body.to_json
       end
@@ -31,7 +31,7 @@ module GoogleMaps
 
     def connection
       Faraday.new do |f|
-        # タイムアウト設定（接続3秒・応答5秒で打ち切り、画面が固まるのを防ぐ）
+        # 通信の待ち時間の上限を設定
         f.options.open_timeout = 3
         f.options.timeout = 5
       end
@@ -41,7 +41,7 @@ module GoogleMaps
       {
         includedTypes: [ "train_station", "subway_station" ],
         maxResultCount: 5,
-        rankPreference: "DISTANCE", # 距離が近い順に並べる
+        rankPreference: "DISTANCE", # 近い順に並べる
         languageCode: "ja",
         locationRestriction: {
           circle: {
@@ -49,7 +49,7 @@ module GoogleMaps
               latitude: @lat,
               longitude: @lng
             },
-            radius: 3000.0 # 現在地から半径3km以内で検索
+            radius: 3000.0 # 半径3km以内で探す
           }
         }
       }

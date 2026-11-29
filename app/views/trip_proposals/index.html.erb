@@ -1,18 +1,17 @@
-<!-- 画面全体を中央寄せにするラッパー -->
 <div class="min-h-screen w-full flex flex-col items-center bg-[#FAF6F0]">
 
-  <!-- スマホ幅コンテナ（旅の手帳風ドットパターン背景） -->
+  <!-- スマホサイズの画面枠 -->
   <div data-controller="loading"
        class="relative w-full max-w-[430px] min-h-screen mx-auto px-5 pb-12 flex flex-col bg-[#FAF6F0] [background-image:radial-gradient(#E5D3B8_1.2px,transparent_1.2px)] [background-size:18px_18px] font-sans text-[#4A3A2A]">
 
-    <!-- 上部の柔らかい光彩グラデーション -->
+    <!-- 上の背景グラデーション -->
     <div class="pointer-events-none absolute inset-x-0 top-14 h-44 bg-gradient-to-b from-[#FCE6C9]/70 to-transparent z-0"></div>
 
-    <!-- 共通ヘッダー -->
+    <!-- ヘッダー -->
     <%= render "shared/header", back_path: confirm_trips_path %>
 
     <div class="relative z-10 pt-4 space-y-5">
-      <!-- 駅長のアナウンスエリア（横並びバナー風） -->
+      <!-- 駅長のメッセージ -->
       <div class="flex items-center gap-3 bg-white/90 backdrop-blur-xs border-2 border-[#EED9BE] rounded-2xl p-3 shadow-xs">
         <div class="w-16 h-16 rounded-full bg-[#FDEBD0] border-2 border-[#E59849] flex items-center justify-center overflow-hidden shrink-0 shadow-inner">
           <%= image_tag "shirube_confirm.png", alt: "しるべぇ駅長", class: "w-14 h-14 object-contain translate-y-1" %>
@@ -30,7 +29,7 @@
         </div>
       </div>
 
-      <!-- 3案カード一覧 -->
+      <!-- プラン一覧 -->
       <div class="space-y-4">
         <% @plans.each_with_index do |plan, index| %>
           <div class="rounded-[22px] border-[1.5px] border-[#F0D6C0] bg-[#FFFDFB] p-5 shadow-[0_4px_14px_rgba(159,72,19,0.08)] transition hover:shadow-[0_6px_18px_rgba(159,72,19,0.12)]">
@@ -74,7 +73,7 @@
         <% end %>
       </div>
 
-      <!-- フッター -->
+      <!-- 下のボタン -->
       <div class="space-y-3 pt-2 text-center">
         <%= form_with url: retry_proposals_path, method: :post, data: { action: "submit->loading#show" } do %>
           <button type="submit"
@@ -96,7 +95,7 @@
       </div>
     </div>
 
-    <!-- ローディング用ポップアップ -->
+    <!-- 読み込み中の画面 -->
     <%= render "shared/loading_modal", title: "別の旅先を探してるよ！🐾" %>
 
   </div>

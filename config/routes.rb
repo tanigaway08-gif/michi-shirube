@@ -23,7 +23,7 @@ Rails.application.routes.draw do
       get  :step5
       post :save_step5
       get  :confirm
-      post :propose # AI提案処理などのアクションがあれば追加
+      post :propose
     end
   end
 end

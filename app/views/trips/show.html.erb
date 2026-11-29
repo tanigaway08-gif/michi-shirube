@@ -1,24 +1,20 @@
-<!-- 画面全体を中央寄せにするラッパー -->
 <div class="min-h-screen w-full flex flex-col items-center bg-[#FAF6F0]">
 
-  <!-- スマホ幅コンテナ（旅の手帳風ドットパターン背景） -->
+  <!-- スマホサイズの画面枠 -->
   <div class="relative w-full max-w-[430px] min-h-screen mx-auto px-4 sm:px-5 pb-12 flex flex-col bg-[#FAF6F0] [background-image:radial-gradient(#E5D3B8_1.2px,transparent_1.2px)] [background-size:18px_18px] font-sans text-[#4A3A2A] overflow-x-hidden shadow-sm">
 
-    <!-- 共通ヘッダー（共有URLから直接開く場合も考慮しトップへ戻る） -->
+    <!-- ヘッダー -->
     <%= render "shared/header", back_path: root_path %>
 
-    <!-- 1. しおりリボン＆タイトルエリア -->
+    <!-- タイトル -->
     <header class="relative pt-5 pb-4 text-center">
-      <!-- 左上のしおりリボン飾り -->
       <div class="pointer-events-none absolute -top-1 left-2 w-7 h-12 bg-gradient-to-b from-[#EEA065] to-[#E58A53] shadow-xs"
            style="clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 80%, 0 100%);"></div>
 
-      <!-- 旅のしおりバッジ -->
       <div class="inline-block bg-[#E58A53] text-white text-xs font-extrabold px-4 py-1 rounded-sm tracking-widest shadow-xs mb-2.5">
         旅のしおり 🐾
       </div>
 
-      <!-- タイトル（明朝体で特別感） -->
       <h1 class="text-[20px] sm:text-[22px] font-bold text-[#3D2B1F] leading-snug tracking-wide border-b-2 border-dashed border-[#E6C7AE] pb-2.5 mx-2"
           style="font-family: 'Kaisei Decol', serif;">
         <%= @trip.title %>
@@ -32,9 +28,8 @@
     </header>
 
     <div class="space-y-5">
-      <!-- 2. ヴィンテージ乗車券風カード（左右分割チケット） -->
+      <!-- きっぷ風のカード -->
       <div class="drop-shadow-[0_4px_12px_rgba(159,72,19,0.1)]">
-        <!-- 外側：枠線レイヤー（1.5px） -->
         <div
           class="bg-[#E5B089] rounded-[20px] p-[1.5px]"
           style="
@@ -47,7 +42,6 @@
               radial-gradient(circle at calc(100% - 96px) 100%, transparent 10px, black 10.5px);
             mask-composite: intersect;
           ">
-          <!-- 内側：チケット本体レイヤー -->
           <section
             class="bg-[#FDECD8] rounded-[18.5px] overflow-hidden"
             style="
@@ -61,7 +55,7 @@
               mask-composite: intersect;
             ">
             <div class="grid grid-cols-[1fr_auto_94.5px]">
-              <!-- 左側：メイン情報 -->
+              <!-- 左側（旅の説明） -->
               <div class="p-3 sm:p-3.5 space-y-2.5 min-w-0">
                 <div class="flex items-center justify-between text-[10px] font-extrabold text-[#B8642E] tracking-wider border-b border-dashed border-[#E5B089] pb-1.5">
                   <span>MICHI-SHIRUBE TICKET</span>
@@ -93,12 +87,12 @@
                 </div>
               </div>
 
-              <!-- 中央：縦の切り取り線 -->
+              <!-- 切り取り線 -->
               <div class="flex justify-center w-0 py-3">
                 <div class="h-full border-l-[2px] border-dashed border-[#E5B089]"></div>
               </div>
 
-              <!-- 右側：半券（出発地 → 目的地） -->
+              <!-- 右側（出発地と目的地） -->
               <div class="px-1.5 py-2.5 bg-[#F9DEC2] flex flex-col items-center justify-center text-center space-y-1">
                 <span class="text-[9px] font-extrabold tracking-widest text-[#B8642E]">ROUTE</span>
                 <p class="text-[10.5px] sm:text-[11px] font-extrabold text-[#3D2B1F] leading-tight break-words w-full">
@@ -114,7 +108,7 @@
         </div>
       </div>
 
-      <!-- 3. タイムスケジュール -->
+      <!-- タイムスケジュール -->
       <section class="relative rounded-2xl border-[1.5px] border-[#E6C7AE] bg-[#FFFDFB] pl-5 sm:pl-7 pr-3.5 sm:pr-4 py-5 shadow-[0_4px_14px_rgba(159,72,19,0.08)] overflow-hidden">
         <h2 class="mb-4 pb-2 border-b border-dashed border-[#E6C7AE] text-center text-[16px] font-extrabold text-[#3D2B1F] tracking-wide"
             style="font-family: 'Kaisei Decol', serif;">
@@ -126,7 +120,6 @@
             <% is_transit = %w[出発 駅 移動 帰路].include?(schedule.category) %>
             <li class="ml-4 sm:ml-5">
               <div class="relative mb-1 flex flex-wrap items-center gap-1.5">
-                <!-- 番号付きピン（移動系はブラウン、観光スポットはオレンジ） -->
                 <span class="absolute -left-[29px] sm:-left-[33px] -top-0.5 flex h-6 w-6 items-center justify-center rounded-full text-[11px] font-extrabold text-white ring-4 ring-[#FFFDFB] shadow-xs <%= is_transit ? 'bg-[#A67C52]' : 'bg-[#E88B44]' %>">
                   <%= index + 1 %>
                 </span>
@@ -164,7 +157,7 @@
                 </p>
               <% end %>
 
-              <!-- Googleマップで開くリンク（「帰路」以外のスポット・駅に表示） -->
+              <!-- 帰路以外はGoogleマップのリンクを出す -->
               <% unless schedule.category == "帰路" %>
                 <% map_query = CGI.escape([@trip.area, schedule.place_name].compact.join(" ")) %>
                 <div class="mt-2">
@@ -186,7 +179,7 @@
         </p>
       </section>
 
-      <!-- しおり編集機能（本リリースで実装予定） -->
+      <!-- しおりの編集（あとで作る） -->
       <div class="rounded-2xl border border-dashed border-[#E5B089] bg-[#FFF9F3] px-4 py-3.5 flex items-center justify-between gap-3">
         <div class="space-y-0.5">
           <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
@@ -201,7 +194,7 @@
         </div>
       </div>
 
-      <!-- 4. 持ち物チェックシート（本リリースで実装予定） -->
+      <!-- 持ち物チェックシート（あとで作る） -->
       <section class="rounded-2xl border-[1.5px] border-[#E6C7AE] bg-[#FFFDFB] px-4 sm:px-5 py-5 shadow-[0_4px_14px_rgba(159,72,19,0.08)]">
         <h2 class="mb-4 pb-2 border-b border-dashed border-[#E6C7AE] text-center text-[16px] font-extrabold text-[#3D2B1F] tracking-wide"
             style="font-family: 'Kaisei Decol', serif;">
@@ -221,7 +214,7 @@
         </div>
       </section>
 
-      <!-- 5. 旅のしおりを共有する（URLワンクリックコピー） -->
+      <!-- しおりの共有 -->
       <section data-controller="clipboard"
                class="rounded-2xl border-[1.5px] border-[#E6C7AE] bg-[#FFFDFB] p-4 sm:p-5 shadow-[0_4px_14px_rgba(159,72,19,0.08)] space-y-3">
         <div class="flex flex-wrap items-center justify-between gap-2">
@@ -250,7 +243,7 @@
         </button>
       </section>
 
-      <!-- 6. アクションボタン -->
+      <!-- 下のボタン -->
       <div class="space-y-3 pt-1">
         <%= link_to "新しく旅を計画する",
                     new_trip_path,

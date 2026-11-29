@@ -1,17 +1,16 @@
 <% back_url = params[:from_confirm] == "true" ? confirm_trips_path : step2_trips_path %>
 <% content_for :back_path, back_url %>
 
-<!-- 画面全体を中央寄せにするラッパー -->
 <div class="min-h-screen w-full flex flex-col items-center bg-[#FAF6F0]">
 
-  <!-- スマホ幅コンテナ（Stimulusコントローラを接続） -->
+  <!-- スマホサイズの画面枠 -->
   <div class="w-full max-w-[430px] min-h-screen mx-auto px-5 flex flex-col bg-[#FAF6F0]"
        data-controller="geolocation">
 
-    <!-- 共通ヘッダー（STEP2へ戻る / 確認画面から来た場合は確認画面へ戻る） -->
+    <!-- ヘッダー -->
     <%= render "shared/header", back_path: back_url %>
 
-    <!-- ステータスバー ＋ キャラクター＆吹き出しエリア（背景画像が切れない構造） -->
+    <!-- 上の背景と吹き出し -->
     <div class="relative -mx-5 overflow-hidden">
       <%= image_tag "shirube_step3.png",
             alt: "出発地を尋ねるしるべぇ駅長",
@@ -20,13 +19,11 @@
             fetchpriority: "high",
             class: "w-full h-auto block select-none pointer-events-none" %>
 
-      <!-- 下端の境界を画面背景色(#FAF6F0)に自然に馴染ませるグラデーション -->
       <div class="absolute inset-x-0 bottom-0 h-14 bg-gradient-to-t from-[#FAF6F0] via-[#FAF6F0]/75 to-transparent z-10 pointer-events-none"></div>
 
-      <!-- 画像の上に重ねる要素（ステータスバー ＋ 右寄せの吹き出し） -->
       <div class="absolute inset-0 z-20 flex flex-col justify-between pt-3 pb-4 px-5">
 
-        <!-- 1. ステータスバー（上部に配置） -->
+        <!-- 進み具合のバー -->
         <div>
           <div class="flex items-center justify-between mb-2">
             <span class="bg-[#F3E2C7]/95 backdrop-blur-sm text-[#8A5A2B] text-[13px] font-extrabold px-3.5 py-1 rounded-full shadow-sm">
@@ -37,7 +34,6 @@
             </span>
           </div>
 
-          <!-- 5分割プログレスバー（3つ目までオレンジ） -->
           <div class="grid grid-cols-5 gap-2">
             <div class="h-2 rounded-full bg-[#E07A2E] shadow-xs"></div>
             <div class="h-2 rounded-full bg-[#E07A2E] shadow-xs"></div>
@@ -47,7 +43,7 @@
           </div>
         </div>
 
-        <!-- 2. 吹き出し（justify-end で右側に配置） -->
+        <!-- 吹き出し -->
         <div class="flex justify-end items-center pr-1 mb-24">
           <div class="relative w-[48%] flex items-center justify-center">
             <%= image_tag "comment.png",
@@ -64,17 +60,17 @@
       </div>
     </div>
 
-    <%# --- 3. 出発地の選択エリア（フラッシュメッセージ ＋ 現在地取得 ＋ 手入力 ＋ 全国主要駅チップ） --- %>
+    <%# 出発地を選ぶエリア %>
     <div class="relative -mt-6 z-20 space-y-4">
 
-      <%# フラッシュメッセージ %>
+      <%# エラーメッセージ %>
       <% if flash[:alert].present? %>
         <div class="py-2.5 px-4 rounded-xl bg-red-50/95 border border-red-200 text-red-700 text-xs font-bold text-center shadow-xs">
           <%= flash[:alert] %>
         </div>
       <% end %>
 
-      <%# ① 現在地から最寄駅を探すボタン %>
+      <%# いまいる場所から探すボタン %>
       <div>
         <button type="button"
                 data-geolocation-target="button"
@@ -84,27 +80,23 @@
           <span>いまいる場所から探す</span>
         </button>
 
-        <%# 取得中・結果メッセージ表示枠 %>
         <p data-geolocation-target="status" class="hidden text-xs font-bold text-center mt-2.5"></p>
-
-        <%# 取得された最寄駅候補ボタンがここに展開される %>
         <div data-geolocation-target="results" class="mt-2.5 space-y-2"></div>
       </div>
 
-      <%# 区切り線「または入力」 %>
+      <%# 区切り線 %>
       <div class="flex items-center gap-3 px-2">
         <div class="flex-1 h-px bg-[#E0D2BE]"></div>
         <span class="text-xs font-bold text-[#8A7360]">または入力</span>
         <div class="flex-1 h-px bg-[#E0D2BE]"></div>
       </div>
 
-      <%# ② 手入力フォーム ＋ 全国主要駅チップ ＋ つぎへボタン %>
+      <%# 入力フォーム %>
       <%= form_with url: save_step3_trips_path, method: :post, local: true, class: "space-y-4" do %>
         <% if params[:from_confirm] == "true" %>
           <%= hidden_field_tag :from_confirm, "true" %>
         <% end %>
 
-        <%# テキスト入力欄 %>
         <div>
           <%= text_field_tag :departure,
                 @departure,
@@ -118,7 +110,7 @@
                 class: "w-full rounded-2xl border-2 border-[#E6D5B8] bg-white px-4 py-3.5 text-base font-bold text-[#3D2B1F] placeholder-[#B8A693] focus:border-[#E07A2E] focus:outline-none shadow-xs" %>
         </div>
 
-        <%# 全国主要駅のクイック選択チップ（8駅） %>
+        <%# 主な駅のボタン %>
         <% major_stations = %w[東京駅 新宿駅 横浜駅 名古屋駅 大阪駅 京都駅 博多駅 札幌駅] %>
         <div class="flex flex-wrap justify-start gap-2">
           <% major_stations.each do |station| %>
@@ -131,7 +123,6 @@
           <% end %>
         </div>
 
-        <%# 次へ進むボタン %>
         <button type="submit"
                 class="w-full py-3.5 rounded-full bg-[#E07A2E] hover:bg-[#C8681E] active:scale-95 active:translate-y-1 active:shadow-none active:brightness-95 select-none text-white font-extrabold text-base shadow-md transition-all duration-100 flex items-center justify-center gap-2">
           <span>つぎへ</span>
@@ -140,7 +131,7 @@
       <% end %>
     </div>
 
-    <!-- 4. 最下部エリア -->
+    <!-- 一番下の背景とリンク -->
     <div class="relative -mx-5 mt-auto pt-4 overflow-hidden">
       <%= image_tag "step_bg_bottom.png",
             alt: "",
