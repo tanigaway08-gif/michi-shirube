@@ -4,7 +4,11 @@ Rails.application.routes.draw do
 
   root "static_pages#top"
 
-  resources :proposals, only: %i[create index show], controller: "trip_proposals"
+  resources :proposals, only: %i[create index show], controller: "trip_proposals" do
+    collection do
+      post :retry
+    end
+  end
 
   resources :trips, only: %i[new create show], param: :share_token do
     collection do

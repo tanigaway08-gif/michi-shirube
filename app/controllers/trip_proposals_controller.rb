@@ -4,27 +4,16 @@ class TripProposalsController < ApplicationController
   before_action :load_plans, only: %i[index show]
 
   def create
-    conditions = trip_conditions
-    if conditions.values.any?(&:blank?)
-      redirect_to root_path, alert: "旅行の条件を最初から入力してください。"
-      return
-    end
+    session[:excluded_areas] = []
+    generate_proposals
+  end
 
-    result = Openai::TripPlannerService.new(
-      duration: conditions[:duration],
-      budget: conditions[:budget],
-      departure: conditions[:departure],
-      transport: conditions[:transport],
-      companion: conditions[:companion]
-    ).call
+  def retry
+    current_plans = cached_plans || []
+    current_areas = current_plans.filter_map { |plan| plan["area"] }
+    session[:excluded_areas] = (Array(session[:excluded_areas]) + current_areas).uniq.last(9)
 
-    token = SecureRandom.uuid
-    Rails.cache.write(cache_key(token), result["plans"], expires_in: 1.hour)
-    session[:proposal_token] = token
-
-    redirect_to proposals_path
-  rescue Openai::TripPlannerService::Error => e
-    redirect_back fallback_location: root_path, alert: e.message
+    generate_proposals(excluded_areas: session[:excluded_areas])
   end
 
   def index; end
@@ -41,13 +30,37 @@ class TripProposalsController < ApplicationController
 
   private
 
-  def load_plans
-    token = session[:proposal_token]
-    @plans = token.present? ? Rails.cache.read(cache_key(token)) : nil
+  def generate_proposals(excluded_areas: [])
+    conditions = trip_conditions
+    if conditions.values.any?(&:blank?)
+      redirect_to root_path, alert: "旅行の条件を最初から入力してください。"
+      return
+    end
 
+    result = Openai::TripPlannerService.new(
+      **conditions,
+      excluded_areas: excluded_areas
+    ).call
+
+    token = SecureRandom.uuid
+    Rails.cache.write(cache_key(token), result["plans"], expires_in: 1.hour)
+    session[:proposal_token] = token
+
+    redirect_to proposals_path
+  rescue Openai::TripPlannerService::Error => e
+    redirect_back fallback_location: root_path, alert: e.message
+  end
+
+  def load_plans
+    @plans = cached_plans
     return if @plans.present?
 
     redirect_to root_path, alert: "提案の有効期限が切れました。もう一度条件を入力してください。"
+  end
+
+  def cached_plans
+    token = session[:proposal_token]
+    token.present? ? Rails.cache.read(cache_key(token)) : nil
   end
 
   def cache_key(token)
