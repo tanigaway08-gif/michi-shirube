@@ -1,18 +1,16 @@
-<!-- 画面全体を中央寄せにするラッパー -->
 <div class="min-h-screen w-full flex flex-col items-center bg-[#FAF6F0]">
 
-  <!-- スマホ幅コンテナ（max-w-[430px] に斜め背景ごと収める） -->
+  <!-- スマホサイズの画面枠 -->
   <div class="relative w-full max-w-[430px] min-h-screen mx-auto bg-[#FCEFE3] pb-10 font-sans text-[#4A3A2A] overflow-x-hidden shadow-sm">
     
-    <!-- 1. 上部の濃いオレンジ背景（斜めカット） -->
+    <!-- 上のオレンジ背景 -->
     <div class="absolute top-0 left-0 w-full h-[310px] bg-gradient-to-b from-[#E58A53] to-[#EA9662] z-0" style="clip-path: polygon(0 0, 100% 0, 100% 78%, 0 92%);"></div>
 
     <div class="px-5 pt-5 relative z-10">
 
-      <!-- ヘッダータイトル（濃いオレンジ部分） -->
+      <!-- タイトル -->
       <header class="relative text-center pt-1 pb-6 text-white">
 
-        <!-- 中央：飛行機＆アーチ文字 -->
         <div class="flex flex-col items-center">
           <svg class="w-4 h-4 mb-0.5 opacity-95 text-white" fill="currentColor" viewBox="0 0 24 24">
             <path d="M12 2c-4.42 0-8 .5-8 4v9.5C4 17.43 5.57 19 7.5 19L6 20.5v.5h2.23l2-2H14l2 2h2.23v-.5L16.5 19c1.93 0 3.5-1.57 3.5-3.5V6c0-3.5-3.58-4-8-4zM7.5 17c-.83 0-1.5-.67-1.5-1.5S6.67 14 7.5 14s1.5.67 1.5 1.5S8.33 17 7.5 17zm3.5-7H6V6h5v4zm4 0h-5V6h5v4zm2.5 7c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5z"/>
@@ -27,7 +25,7 @@
           <p class="text-white/85 text-xs tracking-[0.35em] mt-1 font-medium">みちしるべ</p>
         </div>
 
-        <!-- 右側：ARRIVALスタンプ -->
+        <!-- 右上のスタンプ -->
         <div class="absolute right-0 top-5 transform -rotate-6 scale-[0.8] origin-top-right border-[1.5px] border-white/75 rounded-lg p-[2px] text-white/90 shadow-sm bg-[#E58A53]/30 backdrop-blur-[1px]">
           <div class="border border-white/60 rounded-[5px] px-2 py-1 text-[8px] leading-tight font-bold tracking-wider text-center">
             <div class="border-b border-white/50 pb-0.5 mb-0.5 text-[7px]">ARRIVAL</div>
@@ -43,7 +41,7 @@
         
       </header>
 
-      <!-- 乗車券メインカード（現在のスタイルを維持） -->
+      <!-- きっぷ風のカード -->
       <section class="bg-[#FFFDFB] rounded-[20px] mb-5 relative overflow-hidden shadow-[0_4px_12px_rgba(159,72,19,0.08)]">
         <div class="pt-5 px-6 pb-2">
           <div class="flex justify-between text-[#C87A45] text-sm font-bold mb-2">
@@ -51,14 +49,13 @@
             <span>いぬ 1匹</span>
           </div>
 
-          <%# --- ランダム表示用の都道府県データ --- %>
+          <%# ランダムで表示する都道府県 %>
           <% prefectures = [
             { file: "osaka.png",    name: "大阪府" },
             { file: "okinawa.png",  name: "沖縄県" }
           ] %>
           <% current_pref = prefectures.sample %>
 
-          <%# --- ご当地背景 ＋ しるべぇ駅長を重ねるエリア --- %>
           <div class="relative my-1 w-full aspect-[3/2] rounded-2xl overflow-hidden bg-[#F9DEC9] border border-[#F0C9AC]">
             <%= image_tag "prefectures/#{current_pref[:file]}",
                 alt: current_pref[:name],
@@ -77,7 +74,7 @@
           </div>
         </div>
 
-        <!-- チケットの切り取り線と左右の半円ノッチ -->
+        <!-- 切り取り線 -->
         <div class="relative flex items-center h-7 my-1">
           <div class="absolute -left-3 w-6 h-6 bg-[#FCEFE3] rounded-full"></div>
           <div class="w-full border-t-[2.5px] border-dashed border-[#F0C9AC]"></div>
@@ -86,14 +83,13 @@
 
         <div class="flex justify-between items-center pt-1.5 px-7 pb-5 text-[#C87A45] font-bold text-base">
           <span>現在地</span>
-          <span class="text-sm opacity-80">　　＞＞＞</span>
+          <span class="text-sm opacity-80">  ＞＞＞</span>
           <span>未知の旅行先</span>
         </div>
       </section>
 
-      <!-- 2. アクションボタン（新デザイン） -->
+      <!-- ボタン -->
       <section class="flex flex-col gap-3.5 mb-6">
-        <!-- はじめるボタン -->
         <%= link_to new_trip_path, class: "relative flex justify-center items-center h-[56px] rounded-full bg-gradient-to-b from-[#EEA065] to-[#DF7D3E] text-white text-[17px] font-extrabold shadow-[0_4px_10px_rgba(215,115,55,0.35)] hover:opacity-95 active:scale-95 active:translate-y-1 active:shadow-none active:brightness-95 select-none transition-all duration-100" do %>
           <span class="tracking-wider">はじめる</span>
           <svg class="w-5 h-5 absolute right-6 text-white/95" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
@@ -101,7 +97,6 @@
           </svg>
         <% end %>
 
-        <!-- 最新のしおりを見るボタン -->
         <% if @latest_trip.present? %>
           <%= link_to "最新のしおりを見る",
                       trip_path(@latest_trip),
@@ -113,7 +108,7 @@
         <% end %>
       </section> 
 
-<!-- お悩み解決セクション（付箋メモ＆マスキングテープ風） -->
+<!-- お悩み紹介 -->
 <section class="bg-[#FFF9F3] rounded-[24px] p-5 mb-5 border-[1.5px] border-[#F0D6C0] shadow-[0_4px_14px_rgba(159,72,19,0.06)]">
   <div class="flex items-center gap-2 pb-2.5 mb-0 border-b border-dashed border-[#E6C7AE]">
     <span class="inline-flex items-center justify-center text-[#E38545] shrink-0">
@@ -126,14 +121,12 @@
     </h2>
   </div>
 
-  <!-- 付箋メモ画像 -->
   <div class="-mt-2 mb-1">
     <%= image_tag "fusen.png",
         alt: "今度の休み家族と旅行に行きたいけど計画を立てるのが面倒… 気づけばいつも同じ旅行先ばかりでマンネリ気味…",
         class: "w-full h-auto block" %>
   </div>
 
-  <!-- 解決メッセージ（破線ボックス） -->
   <div class="rounded-xl bg-[#FCEFE3] border-[1.5px] border-dashed border-[#E5B089] px-3.5 py-3 text-center">
     <p class="text-[13px] font-extrabold text-[#9F4813] leading-relaxed">
       そんなお悩み、「未知しるべ」がサクっと解決！
@@ -141,9 +134,8 @@
   </div>
 </section>
 
-      <!-- 3. 機能紹介セクション：「行き先も予定も、おまかせ。」 -->
+      <!-- 機能紹介 -->
       <section class="bg-[#FFF9F3] rounded-[24px] p-5 mb-5 border-[1.5px] border-[#F0D6C0] shadow-[0_4px_14px_rgba(159,72,19,0.06)] relative overflow-hidden">
-        <!-- 見出し（カバンアイコン付き） -->
         <div class="flex items-center gap-2 mb-2 pb-2.5 border-b border-dashed border-[#E6C7AE]">
           <span class="inline-flex items-center justify-center text-[#E38545]">
             <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
@@ -157,9 +149,7 @@
           行きたい気分を選ぶだけで、簡単に旅程を3つ提案。    気に入ったプランは、ボタン1つで可愛い『旅のしおり』になります。
         </p>
 
-        <!-- 2カラムプレビュー（旅程プラン3つ ＆ 1日のしおり） -->
         <div class="grid grid-cols-2 gap-3">
-          <!-- 左側：旅程プラン3つ -->
           <div class="flex flex-col">
             <h3 class="text-[12px] font-extrabold mb-2 text-[#3D2B1F] text-center">旅程プラン3つ</h3>
             <div class="rounded-[16px] overflow-hidden border-[1.5px] border-[#F0D6C0] bg-[#FFFDFB] shadow-sm">
@@ -169,7 +159,6 @@
             </div>
           </div>
 
-          <!-- 右側：1日のしおり -->
           <div class="flex flex-col">
             <h3 class="text-[12px] font-extrabold mb-2 text-[#3D2B1F] text-center">旅のしおり</h3>
             <div class="rounded-[16px] overflow-hidden border-[1.5px] border-[#F0D6C0] bg-[#FFFDFB] shadow-sm">
@@ -181,7 +170,7 @@
         </div>
       </section>
 
-      <!-- ナビゲーター紹介セクション（現在のスタイルを維持） -->
+      <!-- キャラクター紹介 -->
       <section class="bg-[#FFFDFB] rounded-[20px] p-4 sm:p-5 flex items-center gap-3 sm:gap-3.5 shadow-[0_4px_12px_rgba(159,72,19,0.05)]">
         <div class="shrink-0">
           <%= image_tag "shirube.png", alt: "しるべぇ駅長", class: "w-[76px] sm:w-[85px] h-auto object-contain" %>

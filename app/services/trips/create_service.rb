@@ -50,7 +50,7 @@ module Trips
     def extract_cost(text)
       return nil if text.blank?
 
-      # "約4,200円" や "約7,000〜10,000円" から先頭の数値（4200, 7000）を抽出
+      # 文字から最初の数字だけを取り出す
       digits = text.tr("０-９，", "0-9,").scan(/\d[\d,]*/).first
       digits&.delete(",")&.to_i
     end

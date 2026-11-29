@@ -3,7 +3,7 @@ import { Controller } from "@hotwired/stimulus"
 export default class extends Controller {
   static targets = ["input", "status", "results", "button"]
 
-  // 主要駅チップをタップした時に入力欄へセット
+  // 駅ボタンを押したときに入力欄へ入れる
   selectStation(event) {
     const stationName = event.currentTarget.dataset.stationName
     if (!stationName) return
@@ -13,14 +13,14 @@ export default class extends Controller {
     this.scrollToBottom()
   }
 
-  // 手入力のために入力欄をタップしてキーボードが出た時に一番下へスクロール
+  // 入力欄を押したときに一番下までスクロールする
   scrollOnFocus() {
     setTimeout(() => {
       this.scrollToBottom()
     }, 300)
   }
 
-  // 「いまいる場所から探す」ボタン押下時
+  // いまいる場所から探すボタンを押したとき
   findNearestStations() {
     if (!navigator.geolocation) {
       this.showStatus("お使いのブラウザは位置情報に対応していません🐾", true)

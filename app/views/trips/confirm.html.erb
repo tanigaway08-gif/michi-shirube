@@ -1,7 +1,7 @@
 <% content_for :back_path, step5_trips_path %>
 
 <%
-  # 保存されたセッション値を日本語ラベルに変換するマップ
+  # 選んだ内容を日本語に変換する
   duration_labels = {
     "morning"   => { main: "午前のみ", sub: "目安：3〜4時間" },
     "afternoon" => { main: "午後のみ", sub: "目安：4〜5時間" },
@@ -35,20 +35,19 @@
   companion_info = companion_labels[@companion] || { main: "未選択", sub: "" }
 %>
 
-<!-- 画面全体を中央寄せにするラッパー -->
 <div class="min-h-screen w-full flex flex-col items-center bg-[#FAF6F0]">
 
-  <!-- スマホ幅コンテナ（旅の手帳風ドットパターン背景） -->
+  <!-- スマホサイズの画面枠 -->
   <div data-controller="loading"
        class="relative w-full max-w-[430px] min-h-screen mx-auto px-5 pb-8 flex flex-col bg-[#FAF6F0] [background-image:radial-gradient(#E5D3B8_1.2px,transparent_1.2px)] [background-size:18px_18px]">
 
-    <!-- 上部の柔らかい光彩グラデーション -->
+    <!-- 上の背景グラデーション -->
     <div class="pointer-events-none absolute inset-x-0 top-14 h-44 bg-gradient-to-b from-[#FCE6C9]/70 to-transparent z-0"></div>
 
-    <!-- 共通ヘッダー（STEP5へ戻る） -->
+    <!-- ヘッダー -->
     <%= render "shared/header", back_path: step5_trips_path %>
 
-    <!-- 1. 駅長のアナウンスエリア（選択画面と違う横並びバナー風） -->
+    <!-- 駅長のメッセージ -->
     <div class="relative z-10 mt-4 mb-3 flex items-center gap-3 bg-white/90 backdrop-blur-xs border-2 border-[#EED9BE] rounded-2xl p-3 shadow-xs">
       <div class="w-16 h-16 rounded-full bg-[#FDEBD0] border-2 border-[#E59849] flex items-center justify-center overflow-hidden shrink-0 shadow-inner">
         <%= image_tag "shirube_confirm.png", alt: "しるべぇ駅長", class: "w-14 h-14 object-contain translate-y-1" %>
@@ -64,10 +63,10 @@
       </div>
     </div>
 
-    <!-- 2. メイン：特別乗車券（ボーディングパス）風 確認カード -->
+    <!-- きっぷ風の確認カード -->
     <div class="relative z-10 bg-[#FFFDF9] rounded-3xl border-2 border-[#E59849] shadow-[0_8px_20px_rgba(180,120,60,0.12)]">
 
-      <!-- チケット上部：路線ヘッダー（出発地 ➔ 未知の旅先） -->
+      <!-- カードの上部 -->
       <div class="bg-gradient-to-r from-[#E58A53] to-[#DF7D3E] rounded-t-[22px] px-5 py-3.5 text-white">
         <div class="flex items-center justify-between text-[11px] font-bold text-white/85 tracking-widest mb-1">
           <span>MICHI-SHIRUBE EXPRESS</span>
@@ -78,7 +77,6 @@
             <span class="text-[16px] font-extrabold tracking-wide"><%= departure_info %></span>
           </div>
 
-          <!-- 電車＆矢印アイコン -->
           <div class="flex flex-col items-center px-2">
             <span class="text-[10px] font-bold text-[#FDEBD0] tracking-wider">AIルート検索</span>
             <div class="flex items-center gap-1.5 text-white mt-0.5">
@@ -95,23 +93,21 @@
         </div>
       </div>
 
-      <!-- ミシン目と左右の切り欠き（ボーディングパスの区切り線） -->
+      <!-- 点線と切り欠き -->
       <div class="relative flex items-center justify-between py-2">
-        <!-- 左切り欠き -->
         <span class="pointer-events-none absolute -left-[15px] top-1/2 -translate-y-1/2 w-7 h-7 rounded-full bg-[#FAF6F0] border-2 border-transparent border-r-[#E59849] border-t-[#E59849] border-b-[#E59849] z-10"></span>
         <span class="pointer-events-none absolute -left-[16px] top-1/2 -translate-y-1/2 w-[14px] h-8 bg-[#FAF6F0] z-20"></span>
 
         <div class="w-full border-t-2 border-dashed border-[#E6D5B8] mx-4"></div>
 
-        <!-- 右切り欠き -->
         <span class="pointer-events-none absolute -right-[15px] top-1/2 -translate-y-1/2 w-7 h-7 rounded-full bg-[#FAF6F0] border-2 border-transparent border-l-[#E59849] border-t-[#E59849] border-b-[#E59849] z-10"></span>
         <span class="pointer-events-none absolute -right-[16px] top-1/2 -translate-y-1/2 w-[14px] h-8 bg-[#FAF6F0] z-20"></span>
       </div>
 
-      <!-- チケット本体：5つの選択内容リスト -->
+      <!-- 選んだ内容の一覧 -->
       <div class="px-5 pt-1 pb-5 divide-y divide-[#F2E5D5]">
 
-        <!-- ① 日程（旅行時間） -->
+        <!-- 旅行時間 -->
         <div class="py-3 flex items-center justify-between">
           <div class="flex items-center gap-3">
             <div class="w-9 h-9 rounded-xl bg-[#FFF3E0] border border-[#F5D6B3] flex items-center justify-center p-0 shrink-0">
@@ -131,7 +127,7 @@
           <% end %>
         </div>
 
-        <!-- ② 予算 -->
+        <!-- 予算 -->
         <div class="py-3 flex items-center justify-between">
           <div class="flex items-center gap-3">
             <div class="w-9 h-9 rounded-xl bg-[#FFF3E0] border border-[#F5D6B3] flex items-center justify-center p-0 shrink-0">
@@ -151,7 +147,7 @@
           <% end %>
         </div>
 
-        <!-- ③ 出発地 -->
+        <!-- 出発地 -->
         <div class="py-3 flex items-center justify-between">
           <div class="flex items-center gap-3">
             <div class="w-9 h-9 rounded-xl bg-[#FFF3E0] border border-[#F5D6B3] flex items-center justify-center p-0 shrink-0">
@@ -168,7 +164,7 @@
           <% end %>
         </div>
 
-        <!-- ④ 交通手段 -->
+        <!-- 交通手段 -->
         <div class="py-3 flex items-center justify-between">
           <div class="flex items-center gap-3">
             <div class="w-9 h-9 rounded-xl bg-[#FFF3E0] border border-[#F5D6B3] flex items-center justify-center p-0 shrink-0">
@@ -188,7 +184,7 @@
           <% end %>
         </div>
 
-        <!-- ⑤ 同行者 -->
+        <!-- 同行者 -->
         <div class="py-3 flex items-center justify-between">
           <div class="flex items-center gap-3">
             <div class="w-9 h-9 rounded-xl bg-[#FFF3E0] border border-[#F5D6B3] flex items-center justify-center text-lg shrink-0">
@@ -210,7 +206,7 @@
 
       </div>
 
-      <!-- チケット下部：検札スタンプ風フッター -->
+      <!-- カードの下部 -->
       <div class="bg-[#FDF6EC] rounded-b-[22px] px-5 py-2.5 border-t border-dashed border-[#E6D5B8] flex items-center justify-between">
         <span class="text-[11px] font-bold text-[#8A6D53]">検札：しるべぇ駅長</span>
         <span class="inline-flex items-center gap-1 text-[11px] font-extrabold text-[#C86D1F] bg-[#FFF8EE] px-2.5 py-0.5 rounded-md -rotate-2">
@@ -219,7 +215,7 @@
       </div>
     </div>
 
-    <!-- 3. アクションボタン（AI提案を実行するメインCTA） -->
+    <!-- 下のボタン -->
     <div class="relative z-10 mt-6 space-y-3">
       <%= form_with url: proposals_path, method: :post, data: { action: "submit->loading#show" } do %>
         <button type="submit"
@@ -238,7 +234,7 @@
       </div>
     </div>
 
-    <!-- 4. ローディング用ポップアップ -->
+    <!-- 読み込み中の画面 -->
     <%= render "shared/loading_modal" %>
 
   </div>

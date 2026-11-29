@@ -1,17 +1,16 @@
-<!-- 画面全体を中央寄せにするラッパー -->
 <div class="min-h-screen w-full flex flex-col items-center bg-[#FAF6F0]">
 
-  <!-- スマホ幅コンテナ（旅の手帳風ドットパターン背景） -->
+  <!-- スマホサイズの画面枠 -->
   <div class="relative w-full max-w-[430px] min-h-screen mx-auto px-4 sm:px-5 pb-12 flex flex-col bg-[#FAF6F0] [background-image:radial-gradient(#E5D3B8_1.2px,transparent_1.2px)] [background-size:18px_18px] font-sans text-[#4A3A2A]">
 
-    <!-- 上部の柔らかい光彩グラデーション -->
+    <!-- 上の背景グラデーション -->
     <div class="pointer-events-none absolute inset-x-0 top-14 h-44 bg-gradient-to-b from-[#FCE6C9]/70 to-transparent z-0"></div>
 
-    <!-- 共通ヘッダー -->
+    <!-- ヘッダー -->
     <%= render "shared/header", back_path: proposals_path %>
 
     <div class="relative z-10 pt-5 space-y-5">
-      <!-- プラン概要カード -->
+      <!-- プランの内容 -->
       <div class="rounded-[22px] border-[1.5px] border-[#F0D6C0] bg-[#FFFDFB] p-4 sm:p-5 shadow-[0_4px_14px_rgba(159,72,19,0.08)] space-y-3">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <span class="whitespace-nowrap inline-flex items-center gap-1.5 rounded-full border border-[#E89B65] bg-[#FFF9F3] px-3 py-1 text-xs font-extrabold text-[#C86528]">
@@ -93,7 +92,7 @@
         </p>
       </div>
 
-      <!-- アクションボタン -->
+      <!-- 下のボタン -->
       <div class="space-y-3 pt-1">
         <%= button_to "このプランで旅のしおりを作る！ 🐾",
                       trips_path,

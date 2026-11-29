@@ -3,20 +3,18 @@ class Trip < ApplicationRecord
 
   before_validation :generate_share_token, on: :create
 
-  # enum定義（Rails 8構文）
-
   enum :duration, {
-    morning: 0,              # 午前のみ（MVP）
-    afternoon: 1,            # 午後のみ（MVP）
-    day_trip: 2,             # 日帰り・1日（MVP）
-    one_night: 3,            # 1泊2日（本リリースでUI解放）
-    two_nights: 4,           # 2泊3日（本リリースでUI解放）
-    three_nights_or_more: 5  # 3泊以上（本リリースでUI解放）
+    morning: 0,              # 午前のみ
+    afternoon: 1,            # 午後のみ
+    day_trip: 2,             # 日帰り（1日）
+    one_night: 3,            # 1泊2日（あとで追加）
+    two_nights: 4,           # 2泊3日（あとで追加）
+    three_nights_or_more: 5  # 3泊以上（あとで追加）
   }, prefix: true
 
   enum :transport, {
-    public_transit: 0,       # 公共交通機関（電車・バス）
-    car: 1,                  # 車（レンタカー・自家用車）
+    public_transit: 0,       # 電車・バス
+    car: 1,                  # 車
     walk: 2                  # 徒歩
   }, prefix: true
 
@@ -25,7 +23,7 @@ class Trip < ApplicationRecord
     couple: 1,               # カップル・夫婦
     family: 2,               # 家族
     friends: 3,              # 友人
-    other: 4                 # その他・こだわらない
+    other: 4                 # その他
   }, prefix: true
 
   enum :prefecture, {

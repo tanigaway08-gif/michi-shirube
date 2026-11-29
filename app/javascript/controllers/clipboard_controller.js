@@ -13,7 +13,7 @@ export default class extends Controller {
       await navigator.clipboard.writeText(text)
       this.showFeedback()
     } catch {
-      // HTTP環境や一部ブラウザ向けのフォールバック
+      // うまくコピーできなかったときの別の方法
       this.sourceTarget.select()
       document.execCommand("copy")
       this.showFeedback()
