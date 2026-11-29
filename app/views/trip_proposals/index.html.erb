@@ -2,7 +2,8 @@
 <div class="min-h-screen w-full flex flex-col items-center bg-[#FAF6F0]">
 
   <!-- スマホ幅コンテナ（旅の手帳風ドットパターン背景） -->
-  <div class="relative w-full max-w-[430px] min-h-screen mx-auto px-5 pb-12 flex flex-col bg-[#FAF6F0] [background-image:radial-gradient(#E5D3B8_1.2px,transparent_1.2px)] [background-size:18px_18px] font-sans text-[#4A3A2A]">
+  <div data-controller="loading"
+       class="relative w-full max-w-[430px] min-h-screen mx-auto px-5 pb-12 flex flex-col bg-[#FAF6F0] [background-image:radial-gradient(#E5D3B8_1.2px,transparent_1.2px)] [background-size:18px_18px] font-sans text-[#4A3A2A]">
 
     <!-- 上部の柔らかい光彩グラデーション -->
     <div class="pointer-events-none absolute inset-x-0 top-14 h-44 bg-gradient-to-b from-[#FCE6C9]/70 to-transparent z-0"></div>
@@ -29,7 +30,7 @@
         </div>
       </div>
 
-      <!-- 3案カード一覧（変更なし） -->
+      <!-- 3案カード一覧 -->
       <div class="space-y-4">
         <% @plans.each_with_index do |plan, index| %>
           <div class="rounded-[22px] border-[1.5px] border-[#F0D6C0] bg-[#FFFDFB] p-5 shadow-[0_4px_14px_rgba(159,72,19,0.08)] transition hover:shadow-[0_6px_18px_rgba(159,72,19,0.12)]">
@@ -74,12 +75,29 @@
       </div>
 
       <!-- フッター -->
-      <div class="pt-2 text-center">
+      <div class="space-y-3 pt-2 text-center">
+        <%= form_with url: retry_proposals_path, method: :post, data: { action: "submit->loading#show" } do %>
+          <button type="submit"
+                  data-turbo-submits-with="別のプランを探し中... 🐾"
+                  class="flex justify-center items-center w-full h-[52px] rounded-full bg-[#FFF4E8] text-[#9F4813] text-sm font-extrabold border-2 border-[#E89B65] shadow-[0_2px_8px_rgba(159,72,19,0.08)] hover:bg-[#FCE8D2] active:bg-[#F7DCC0] active:scale-95 active:translate-y-0.5 select-none transition-all duration-100 cursor-pointer disabled:opacity-70 disabled:cursor-wait">
+            同じ条件で別のプランを見る 🐾
+          </button>
+        <% end %>
+
         <%= link_to "条件を変えて探し直す",
-                    root_path,
-                    class: "inline-flex justify-center items-center w-full h-[50px] rounded-full bg-[#FFFDFB] text-[#5A3E2B] text-sm font-extrabold border-[1.5px] border-[#E5B089] shadow-[0_2px_6px_rgba(159,72,19,0.06)] hover:bg-[#FFF9F4] active:bg-[#F7E6D5] active:scale-95 active:translate-y-1 active:shadow-none select-none transition-all duration-100" %>
+                    confirm_trips_path,
+                    class: "inline-flex justify-center items-center w-full h-[50px] rounded-full bg-[#FFFDFB] text-[#5A3E2B] text-sm font-extrabold border-[1.5px] border-[#E5B089] shadow-[0_2px_6px_rgba(159,72,19,0.06)] hover:bg-[#FFF9F4] active:bg-[#F7E6D5] active:scale-95 active:translate-y-0.5 select-none transition-all duration-100" %>
+
+        <div class="pt-1">
+          <%= link_to "最初からやり直す（トップ画面へ）",
+                      root_path,
+                      class: "text-[13px] font-bold text-[#7A5C43] underline underline-offset-4 decoration-[#7A5C43]/50 hover:opacity-75 transition-opacity" %>
+        </div>
       </div>
     </div>
+
+    <!-- ローディング用ポップアップ -->
+    <%= render "shared/loading_modal", title: "別の旅先を探してるよ！🐾" %>
 
   </div>
 </div>

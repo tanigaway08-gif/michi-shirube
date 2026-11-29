@@ -33,12 +33,13 @@ module Openai
       "family" => "家族と"
     }.freeze
 
-    def initialize(duration:, budget:, departure:, transport:, companion:)
+    def initialize(duration:, budget:, departure:, transport:, companion:, excluded_areas: [])
       @duration = duration.to_s
       @budget = budget.to_i
       @departure = departure.to_s.strip
       @transport = transport.to_s
       @companion = companion.to_s
+      @excluded_areas = Array(excluded_areas).compact_blank
     end
 
     def call
@@ -149,7 +150,20 @@ module Openai
         - 出発地: #{@departure}
         - 交通手段: #{TRANSPORT_LABELS.fetch(@transport, @transport)}
         - 同行者: #{COMPANION_LABELS.fetch(@companion, @companion)}
+        #{exclusion_prompt}
       PROMPT
+    end
+
+    def exclusion_prompt
+      return "" if @excluded_areas.empty?
+
+      <<~TEXT
+
+        # 除外するエリア（重要）
+        以下のエリアはすでに提案済みのため、絶対に選ばないでください。
+        これらとは異なるエリア・雰囲気・切り口で、新しいプランを3案提案してください。
+        - #{@excluded_areas.join("\n- ")}
+      TEXT
     end
 
     def validate_response!(parsed)
