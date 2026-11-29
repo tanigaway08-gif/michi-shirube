@@ -1,13 +1,26 @@
 <!DOCTYPE html>
-<html>
+<html lang="ja">
   <head>
     <title><%= content_for(:title) || "未知しるべ" %></title>
     <%= favicon_link_tag('shirube_confirm.png') %>
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="mobile-web-app-capable" content="yes">
+    <meta name="description" content="5つの条件でAIが旅先を3つ提案＆しおりを自動作成。ログイン不要ですぐ使える旅行計画アプリ。">
     <%= csrf_meta_tags %>
     <%= csp_meta_tag %>
+
+    <%# OGP設定 %>
+    <meta property="og:site_name" content="未知しるべ">
+    <meta property="og:title" content="<%= content_for(:title) || "未知しるべ" %>">
+    <meta property="og:description" content="5つの条件でAIが旅先を3つ提案＆しおりを自動作成。ログイン不要ですぐ使える旅行計画アプリ。">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="<%= request.original_url %>">
+    <meta property="og:image" content="<%= image_url('ogp.jpg') %>">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:locale" content="ja_JP">
+    <meta name="twitter:card" content="summary_large_image">
 
     <%= yield :head %>
 
